@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Rotate a three-dimensional ribbon with adjustable twists and follow a marker around its edge.">
+  <title>Twisted Strip Surface Lab</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+<main class="lab strip">
+  <div class="intro"><div><h1>Twisted Strip Surface Lab</h1><p>Rotate a three-dimensional ribbon with adjustable twists and follow a marker around its edge.</p></div><a href="https://github.com/netcodermike/twisted-strip-surface-lab">Project source ↗</a></div>
+  <div class="workspace">
+    <section class="panel stage" aria-labelledby="stage-title">
+      <h2 id="stage-title">Twisted ribbon and its boundary</h2>
+      <svg id="plot" class="plot" viewBox="0 0 600 360" role="img" aria-label="A rotatable ribbon with colored boundary edges and a white point marking the chosen trace position"></svg>
+      <dl id="stats" class="stats"></dl>
+      <p id="status" aria-live="polite"></p>
+    </section>
+    <section class="panel settings" aria-label="Experiment controls">
+      <h2>Controls</h2>
+
+        <label>Half twists <output id="twists-value"></output><input id="twists" type="range" min="0" max="5" value="1"></label>
+        <label>Strip width <output id="width-value"></output><input id="width" type="range" min=".5" max="2.3" step=".1" value="1.6"></label>
+        <label>Rotate horizontally <output id="azimuth-value"></output><input id="azimuth" type="range" min="-180" max="180" value="35"></label>
+        <label>Tilt <output id="tilt-value"></output><input id="tilt" type="range" min="12" max="85" value="44"></label>
+        <label>Trace boundary <output id="trace-value"></output><input id="trace" type="range" min="0" max="100" value="29"></label>
+      <details><summary>How it works</summary><p>With an odd number of half twists, one trip around the center puts the tracer on the other edge. It takes two trips to return to its starting point.</p></details>
+    </section>
+  </div>
+</main>
+</body>
+</html>
