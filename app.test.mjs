@@ -23,3 +23,11 @@ test('width stays constant across the ribbon', () => {
   const right = stripPoint(3, .73, .8);
   assert.ok(Math.abs(Math.hypot(...left.map((value, index) => value - right[index])) - 1.6) < 1e-12);
 });
+
+test('either boundary can close exactly and invalid tracer inputs are rejected', () => {
+  assert.deepEqual(boundaryPoint(2, 1.6, 1, -1), boundaryPoint(2, 1.6, 0, -1));
+  assert.notDeepEqual(boundaryPoint(2, 1.6, .25, -1), boundaryPoint(2, 1.6, .25, 1));
+  assert.throws(() => boundaryPoint(2, 1.6, 1.01), RangeError);
+  assert.throws(() => boundaryPoint(2, Infinity, .5), RangeError);
+  assert.throws(() => topology(Number.MAX_SAFE_INTEGER + 1), RangeError);
+});
